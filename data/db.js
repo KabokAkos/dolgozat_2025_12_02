@@ -23,7 +23,7 @@ export const saveBook = (title, author, year) =>
 export const updateBook = (id, title, author, year) =>
   db
     .prepare("UPDATE books SET title = ?, author = ?, year = ? WHERE id = ?")
-    .run(id, title, author, year);
+    .run( title, author, year, id);
 
 const books = getBooks();
 
@@ -33,3 +33,4 @@ if (books.length === 0) {
   saveBook("Micimackó3", "Felejtő Ferenc", "2025");
   saveBook("Micimackó4", "Hazudozó Henrik", "2016");
 }
+
